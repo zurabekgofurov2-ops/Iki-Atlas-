@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iki"
+version = "0.1.0"
+description = "Iki — платформа автоматизированного макроэкономического и рыночного анализа для бизнеса (детерминированная симуляция микроагентов)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary" }
+keywords = ["economics", "market-simulation", "discrete-choice", "logit", "microagents"]
+classifiers = [
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+# Ядро работает на чистой стандартной библиотеке — сторонних зависимостей нет.
+dependencies = []
+
+[project.optional-dependencies]
+# Реальные 6 функций Claude через Anthropic API (по умолчанию работает офлайн-стаб).
+anthropic = ["anthropic>=0.40"]
+# Векторизация движка на больших популяциях (по умолчанию — чистый Python).
+fast = ["numpy>=1.24"]
+dev = ["numpy>=1.24"]
+
+[project.scripts]
+iki = "iki.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zurabekgofurov2-ops/iki"
+
+[tool.setuptools]
+packages = [
+    "iki",
+    "iki.population",
+    "iki.engine",
+    "iki.algorithms",
+    "iki.analyst",
+    "iki.reports",
+    "iki.api",
+    "iki.brain",
+    "iki.brain.distill",
+]
+
+[tool.setuptools.package-data]
+"iki.api" = ["web/*.html"]
